@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HITL PVT LTD — Learning Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════ LANDING PAGE ═══════════════════════ -->
+<div id="page-landing" class="page active">
+  <div class="landing-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <nav class="nav">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">HITL <span class="logo-sub">PVT LTD</span></span>
+    </div>
+    <div class="nav-links">
+      <button class="btn-ghost" onclick="showPage('login')">Login</button>
+      <button class="btn-primary" onclick="showPage('signup')">Get Started</button>
+    </div>
+  </nav>
+
+  <main class="landing-main">
+    <div class="badge">🎓 Learning Management System</div>
+    <h1 class="hero-title">Your Knowledge<br/><span class="accent">Hub Awaits.</span></h1>
+    <p class="hero-sub">Access classes, track your progress, and stay updated with announcements — all in one place.</p>
+    <div class="hero-btns">
+      <button class="btn-primary btn-lg" onclick="showPage('signup')">Join as Student</button>
+      <button class="btn-outline btn-lg" onclick="showPage('login')">I Have an Account</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-n">500+</span><span class="stat-l">Students</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-n">30+</span><span class="stat-l">Classes</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Online</span></div>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════════════════ SIGNUP PAGE ═══════════════════════ -->
+<div id="page-signup" class="page">
+  <div class="auth-layout">
+    <div class="auth-panel-left">
+      <div class="logo" onclick="showPage('landing')" style="cursor:pointer">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">HITL <span class="logo-sub">PVT LTD</span></span>
+      </div>
+      <div class="auth-art">
+        <div class="auth-art-circle c1"></div>
+        <div class="auth-art-circle c2"></div>
+        <div class="auth-art-circle c3"></div>
+        <div class="auth-quote">
+          <span class="quote-mark">"</span>
+          <p>Education is not the filling of a pail, but the lighting of a fire.</p>
+          <small>— W.B. Yeats</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel-right">
+      <div class="auth-form-wrap">
+        <h2>Create Account</h2>
+        <p class="auth-sub">Join the HITL learning community</p>
+
+        <div id="signup-error" class="alert alert-error hidden"></div>
+        <div id="signup-success" class="alert alert-success hidden"></div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" placeholder="e.g. Ravi Kumar" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="signup-email" placeholder="student@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Roll Number</label>
+          <input type="text" id="signup-roll" placeholder="e.g. HITL2024001" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Min. 6 characters" />
+        </div>
+
+        <button class="btn-primary btn-full" id="signup-btn" onclick="handleSignup()">
+          <span>Create Account</span>
+          <div class="btn-loader hidden"></div>
+        </button>
+
+        <p class="auth-switch">Already have an account? <a onclick="showPage('login')">Sign In</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ LOGIN PAGE ═══════════════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-layout">
+    <div class="auth-panel-left">
+      <div class="logo" onclick="showPage('landing')" style="cursor:pointer">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">HITL <span class="logo-sub">PVT LTD</span></span>
+      </div>
+      <div class="auth-art">
+        <div class="auth-art-circle c1"></div>
+        <div class="auth-art-circle c2"></div>
+        <div class="auth-art-circle c3"></div>
+        <div class="auth-quote">
+          <span class="quote-mark">"</span>
+          <p>The beautiful thing about learning is that no one can take it away from you.</p>
+          <small>— B.B. King</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel-right">
+      <div class="auth-form-wrap">
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Sign in to your HITL account</p>
+
+        <div id="login-error" class="alert alert-error hidden"></div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="student@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Your password" />
+        </div>
+
+        <button class="btn-primary btn-full" id="login-btn" onclick="handleLogin()">
+          <span>Sign In</span>
+          <div class="btn-loader hidden"></div>
+        </button>
+
+        <p class="auth-switch">New here? <a onclick="showPage('signup')">Create Account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ DASHBOARD ═══════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="dash-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo sidebar-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">HITL <span class="logo-sub">PVT LTD</span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" onclick="switchTab('home')">
+          <span class="nav-icon">🏠</span> Home
+        </a>
+        <a class="nav-item" onclick="switchTab('classes')">
+          <span class="nav-icon">📚</span> My Classes
+        </a>
+        <a class="nav-item" onclick="switchTab('updates')">
+          <span class="nav-icon">📢</span> Updates
+          <span class="nav-badge" id="updates-badge">!</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('profile')">
+          <span class="nav-icon">👤</span> Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="handleLogout()">⏻ Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div>
+          <h3 class="topbar-title" id="topbar-title">Home</h3>
+        </div>
+        <div class="topbar-user">
+          <div class="user-avatar" id="user-avatar">R</div>
+          <div>
+            <div class="user-name" id="user-name">Student</div>
+            <div class="user-role">Student</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOME TAB -->
+      <div class="tab-content active" id="tab-home">
+        <div class="welcome-banner">
+          <div>
+            <h2 id="welcome-msg">Good Morning, Student! 👋</h2>
+            <p>Here's what's happening at HITL today.</p>
+          </div>
+          <div class="welcome-art">📖</div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="info-card teal">
+            <div class="card-icon">📚</div>
+            <div class="card-n" id="class-count">0</div>
+            <div class="card-l">Active Classes</div>
+          </div>
+          <div class="info-card navy">
+            <div class="card-icon">📢</div>
+            <div class="card-n" id="update-count">0</div>
+            <div class="card-l">Updates</div>
+          </div>
+          <div class="info-card gold">
+            <div class="card-icon">🗓️</div>
+            <div class="card-n" id="today-date">—</div>
+            <div class="card-l">Today</div>
+          </div>
+        </div>
+
+        <div class="section-title">Recent Updates</div>
+        <div id="home-updates-list" class="updates-list"></div>
+      </div>
+
+      <!-- CLASSES TAB -->
+      <div class="tab-content" id="tab-classes">
+        <div class="section-header">
+          <h2>My Classes</h2>
+          <p>All your enrolled courses at HITL</p>
+        </div>
+        <div class="classes-grid" id="classes-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- UPDATES TAB -->
+      <div class="tab-content" id="tab-updates">
+        <div class="section-header">
+          <h2>Announcements & Updates</h2>
+          <p>Stay up to date with the latest from HITL</p>
+        </div>
+        <div id="updates-list" class="updates-list full-updates"></div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div class="tab-content" id="tab-profile">
+        <div class="section-header">
+          <h2>My Profile</h2>
+        </div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">R</div>
+          <div class="profile-info">
+            <h3 id="profile-name">—</h3>
+            <p id="profile-email">—</p>
+            <div class="profile-badge">🎓 Student — HITL PVT LTD</div>
+          </div>
+        </div>
+        <div class="profile-details">
+          <div class="detail-row"><span>Roll Number</span><strong id="profile-roll">—</strong></div>
+          <div class="detail-row"><span>Joined</span><strong id="profile-joined">—</strong></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
